@@ -1,0 +1,27 @@
+# Arquivo de configuração para Deploy Automatizado via Botão de 1 Clique
+name = "komexa-whatsapp-buffer-briio"
+main = "cloudflare-worker-buffer.js"
+compatibility_date = "2026-07-11"
+
+# Definição do banco SQL D1 na borda
+[[d1_databases]]
+binding = "D1_DATABASE"
+database_name = "komexa-contingency-db"
+database_id = "d2cb2720-c1de-41fd-927c-0ccb7e5a3935"
+
+# Definição do Bucket Cloudflare R2 para mídias
+[[r2_buckets]]
+binding = "KOMEXA_MEDIA_BUCKET"
+bucket_name = "komexa-media"
+preview_bucket_name = "komexa-media"
+
+# Variáveis de ambiente configuráveis na tela de deploy
+[vars]
+BACKEND_API_URL = "https://api.briio.com.br"
+CDN_SUBDOMAIN = "https://cdn.briio.com.br"
+CLOUDFLARE_ENV = "development"
+
+# Vincula o domínio customizado automaticamente na Cloudflare para o Worker resolver
+[[routes]]
+pattern = "webhook.briio.com.br/*"
+zone_name = "briio.com.br"
